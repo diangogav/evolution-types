@@ -24,6 +24,10 @@ export class AchievementEntity {
 	@Column({ type: "varchar", length: 64, nullable: true, unique: true })
 	code: string | null;
 
+	/** Folder of the badge artwork in the assets bucket; null keeps the `icon` glyph. */
+	@Column({ type: "varchar", length: 128, nullable: true })
+	art: string | null;
+
 	@Column({ name: "earned_points" })
 	earnedPoints: number;
 
