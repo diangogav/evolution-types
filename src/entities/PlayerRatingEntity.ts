@@ -1,7 +1,12 @@
 import { Column, CreateDateColumn, Entity, Index, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
 
+/**
+ * A player's Elo in one ladder. It is continuous across seasons, so the row
+ * carries no season: `rating_history` records the season of every match.
+ * `gamesPlayed` and `peak` are lifetime values for the same reason.
+ */
 @Entity("player_ratings")
-@Index(["userId", "rankId", "season"], { unique: true })
+@Index("IDX_player_ratings_user_rank", ["userId", "rankId"], { unique: true })
 export class PlayerRatingEntity {
 	@PrimaryGeneratedColumn("uuid")
 	id: string;
@@ -11,9 +16,6 @@ export class PlayerRatingEntity {
 
 	@Column({ name: "rank_id" })
 	rankId: string;
-
-	@Column()
-	season: number;
 
 	@Column({ default: 1000 })
 	rating: number;
