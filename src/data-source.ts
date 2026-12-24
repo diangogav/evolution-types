@@ -4,6 +4,7 @@ import { DataSource, DataSourceOptions } from "typeorm";
 import { config } from "./config";
 import { AchievementEntity } from "./entities/AchievementEntity";
 import { DuelResumeEntity } from "./entities/DuelResumeEntity";
+import { MatchReplayEntity } from "./entities/MatchReplayEntity";
 import { MatchResumeEntity } from "./entities/MatchResumeEntity";
 import { PlayerRatingEntity } from "./entities/PlayerRatingEntity";
 import { PlayerStatsEntity } from "./entities/PlayerStatsEntity";
@@ -45,6 +46,7 @@ const options: DataSourceOptions = {
 		PointsLedgerEntity,
 		RankEntity,
 		RankMemberEntity,
+		MatchReplayEntity,
 	],
 	subscribers: [],
 	migrations: [join(__dirname, "/migrations/*.ts")],
